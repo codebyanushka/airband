@@ -3,3 +3,5 @@ dist/
 public/mediapipe/
 public/models/
 *.log
+.vercel
+.env*
