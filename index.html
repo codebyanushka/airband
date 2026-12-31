@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIR BAND — virtual instrument studio</title>
+  <link rel="icon" href="data:," />
+</head>
+<body>
+  <div id="permission" class="overlay">
+    <div class="card">
+      <h1>AIR BAND</h1>
+      <p class="tagline">Your hands are the instruments.</p>
+      <ul class="features">
+        <li><i>🎹</i><b>Piano</b><span>Dip a finger onto a key</span></li>
+        <li><i>🎸</i><b>Guitar</b><span>Sweep across the strings</span></li>
+        <li><i>🥁</i><b>Drums</b><span>Swing down on a drum</span></li>
+      </ul>
+      <button id="start-camera" class="primary">Enable camera &amp; play</button>
+      <button id="start-mouse" class="ghost">Try it with mouse and keyboard</button>
+      <p class="small">The video is processed on this computer and never uploaded.</p>
+      <p id="status" role="status"></p>
+    </div>
+  </div>
+
+  <header>
+    <span class="logo">AIR BAND</span>
+    <nav id="modes">
+      <button data-air data-mode="piano"><i aria-hidden="true">🎹</i>Piano</button>
+      <button data-air data-mode="guitar"><i aria-hidden="true">🎸</i>Guitar</button>
+      <button data-air data-mode="drums"><i aria-hidden="true">🥁</i>Drums</button>
+      <button data-air data-mode="all"><i aria-hidden="true">✨</i>All Instruments</button>
+    </nav>
+    <div class="right">
+      <span id="hud"></span>
+      <button data-air id="tutorial-toggle">Tutorial</button>
+      <button data-air id="record">● Record</button>
+      <button data-air id="settings-toggle">Mix &amp; mapping</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="stage">
+      <canvas id="canvas" aria-label="Instrument stage"></canvas>
+      <p id="hint"></p>
+      <div id="toolbar">
+        <div class="group" data-for="piano">
+          <button data-air id="easy">Easy keys</button>
+          <button data-air id="oct-down">Octave −</button>
+          <span id="oct-label"></span>
+          <button data-air id="oct-up">Octave +</button>
+          <select id="song" aria-label="Guided song"></select>
+        </div>
+        <div class="group" data-for="guitar">
+          <span id="chords"></span>
+          <select id="tuning" aria-label="Guitar tuning"></select>
+          <button data-air id="restring">6 strings</button>
+          <button data-air id="clear-strings">Clear</button>
+        </div>
+        <div class="group" data-for="drums"><span id="kits"></span></div>
+      </div>
+    </div>
+  </main>
+
+  <aside id="settings" hidden>
+    <h2>Mix</h2>
+    <label>Master <input type="range" data-volume="master" min="0" max="1" step="0.01"></label>
+    <label>Piano <input type="range" data-volume="piano" min="0" max="1" step="0.01"></label>
+    <label>Guitar <input type="range" data-volume="guitar" min="0" max="1" step="0.01"></label>
+    <label>Drums <input type="range" data-volume="drums" min="0" max="1" step="0.01"></label>
+
+    <h2>Recording</h2>
+    <label class="check"><input type="checkbox" id="record-video"> Include video</label>
+    <div class="row"><button id="save-take" disabled>Save recording</button><button id="save-wav" disabled>Save as WAV</button></div>
+
+    <h2>Instruments in All mode</h2>
+    <table>
+      <tr><th></th><th>On</th><th>Hand</th></tr>
+      <tr><td>Piano</td><td><input type="checkbox" data-enable="piano"></td><td><select data-hand="piano"></select></td></tr>
+      <tr><td>Guitar</td><td><input type="checkbox" data-enable="guitar"></td><td><select data-hand="guitar"></select></td></tr>
+      <tr><td>Drums</td><td><input type="checkbox" data-enable="drums"></td><td><select data-hand="drums"></select></td></tr>
+    </table>
+    <label class="check"><input type="checkbox" data-config="swapSides"> Swap drum and guitar sides</label>
+
+    <h2>Gesture mapping</h2>
+    <label>Piano key press
+      <select data-config="pressGesture"><option value="either">Curl or tap a finger</option><option value="curl">Curl only</option><option value="tap">Tap down only</option></select>
+    </label>
+    <label>Piano touch <input type="range" data-config="pianoSensitivity" min="0.6" max="1.5" step="0.05"></label>
+    <label class="check"><input type="checkbox" data-config="thumbPlaysPiano"> Thumbs play keys too</label>
+    <label>Drum strike point
+      <select data-config="drumPoint"><option value="index">Index fingertip</option><option value="palm">Palm</option></select>
+    </label>
+    <label>Drum sensitivity <input type="range" data-config="drumSensitivity" min="0.5" max="1.8" step="0.05"></label>
+    <label>Pinch sensitivity <input type="range" data-config="pinchSensitivity" min="0.6" max="1.6" step="0.05"></label>
+    <label class="check"><input type="checkbox" data-config="pluckAllFingers"> Pluck with all fingers</label>
+    <label class="check"><input type="checkbox" id="debug"> Show hand landmarks</label>
+
+    <h2>How to play</h2>
+    <ul>
+      <li><b>Piano (Easy keys):</b> the key under your index finger lights up. Dip the finger to play, lift, then play the next. Turn Easy keys off for two octaves and all fingers.</li>
+      <li><b>Guitar:</b> sweep a fingertip across strings. Pinch both hands and pull apart to make one. Pinch a string, pull, let go to bend and snap it. Pinch an end to move it.</li>
+      <li><b>Drums:</b> swing your whole hand down onto a pad.</li>
+      <li><b>Buttons:</b> pinch and release over any button.</li>
+      <li><b>Keyboard:</b> A–K piano (W E T Y U black keys), Z–M drums, 1–9 and 0 chords, space to record.</li>
+    </ul>
+  </aside>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
